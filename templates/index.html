@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Detector</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🔒 Phishing URL Detector</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter URL..."
+            required>
+
+        <button type="submit">Analyze</button>
+        <button type="reset">Clear</button>
+        
+    </form>
+
+    {% if url %}
+
+    <div class="result">
+
+        <h2>Analysis Result</h2>
+
+        <p><strong>URL:</strong> {{ url }}</p>
+
+    <h3>Risk Score</h3>
+
+<div class="score">
+    {{ score }}%
+</div>
+
+{% if score <= 30 %}
+    <p class="safe">🟢 {{ level }}</p>
+{% elif score <= 60 %}
+    <p class="medium">🟡 {{ level }}</p>
+{% else %}
+    <p class="danger">🔴 {{ level }}</p>
+{% endif %}
+
+        <h3>Reasons</h3>
+
+        <ul>
+            {% for reason in reasons %}
+            <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <div class="awareness">
+
+        <h2>🛡 Security Awareness</h2>
+
+        <ul>
+            <li>Always check if the website uses HTTPS.</li>
+            <li>Do not click links from unknown emails.</li>
+            <li>Verify the domain name before entering passwords.</li>
+            <li>Avoid shortened URLs from unknown sources.</li>
+            <li>Keep your browser updated.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>
